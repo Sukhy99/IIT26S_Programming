@@ -1,13 +1,16 @@
-def write(first, last, filename):
-    file = open(filename, "w")
-    file.write(f"{first}\n{last}\n")
-    file.close()
-
-def main():
+def writeFile(filename: str, content: str) -> None:
+    filehandler = open(filename, "w", encoding="utf-8")
+    filehandler.write(content)
+    filehandler.close()
+    return None
+def main() -> None:
     print("Program starting.")
-    first = input("Insert first name: ")
-    last = input("Insert last name: ")
-    filename = input("Insert filename: ")
-    write(first, last, filename)
+    
+    FirstName = input("Insert first name: ")
+    LastName = input("Insert last name: ")
+    Content= "{}\n{}\n".format(FirstName, LastName)
+    Filename = input("Insert filename: ")
+    writeFile(Filename, Content)
     print("Program ending.")
+    return None
 main()

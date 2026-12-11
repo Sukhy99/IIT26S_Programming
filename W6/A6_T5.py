@@ -1,63 +1,26 @@
-def NumbersList(filename):
-    file = open(filename, "r", encoding="UTF-8")
-    Numbers = ""
-    while True:
-        line = file.readline()
-        if line == "":
-            break
-        else:
-            number = line.strip()
-            if Numbers == "":
-                Numbers = number
-            else:
-                Numbers = Numbers + ";" + number
-    file.close()
-    Numbers = Numbers.split(";")
-    return Numbers
+SEP = ";"
 
-def Count(filename):
-    count = 0
-    Numbers = NumbersList(filename)
-    for _ in Numbers:
-        count +=1
-    return count
+def readValues(fn: str) -> str:
+    vals = ""
+    with open(fn) as f:
+        next(f)                 # header skip (check dataset!)
+        for line in f:
+            if line.strip():
+                vals += line.strip() + SEP
+    return vals.rstrip(SEP)
 
-def Sum(filename):
-    total = 0
-    for n in NumbersList(filename):
-        total += int(n)
-    return total
-
-def Greatest(filename):
-    Numbers = NumbersList(filename)
-    greatest = 0
-    for n in Numbers:
-        if int(n) > greatest:
-            greatest = int(n)
-    return greatest
-
-def Average(filename):
-    sum = Sum(filename)
-    count = Count(filename)
-    average = sum / count
-    return average
+def analyseNumbers(vals: str) -> str:
+    nums = [int(v) for v in vals.split(SEP)]
+    return "{};{};{};{:.2f}".format(len(nums), sum(nums), max(nums), sum(nums)/len(nums))
 
 def main():
     print("Program starting.")
-    filename = input("Insert filename: ")
-    print("#### Number analysis - START ####")
-    print(f'File "{filename}" results:')
+    fn = input("Insert filename: ")
+    print("#### Number analysis -- START ####")
+    print(f'File "{fn}" results:')
     print("Count;Sum;Greatest;Average")
-
-    NumbersList(filename)
-    count = Count(filename)
-    total = Sum(filename)
-    greatest = Greatest(filename)
-    average = float(Average(filename))
-
-    print(f"{count};{total};{greatest};{average:.2f}")
-
-    print("\n#### Number analysis - END ####")
+    print(analyseNumbers(readValues(fn)))
+    print("\n#### Number analysis -- END ####")
     print("Program ending.")
 
 main()

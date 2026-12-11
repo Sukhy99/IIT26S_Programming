@@ -1,54 +1,68 @@
-LOWER_ALPHABETS = 'abcdefghijklmnopqrstuvwxyz'
-UPPER_ALPHABETS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+LOWER_ALPHABETS = "abcdefghijklmnopqrstuvwxyz"
+UPPER_ALPHABETS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-def writeFile(Filename: str, Content: str) -> None:
-    Filehandle = open(Filename, 'w', encoding="UTF-8")
-    Filehandle.write(Content)
-    Filehandle.close()
-    return None
 
 def askRows() -> str:
-    print("Collecting plain text rows for ciphering.")
-    Row = []
+    rows = [] #initialize empty list to store the rows
     while True:
-        row = input("Insert row(empty stops): ")
+        row = input("Insert row(empty stops):")
         if row == "":
             break
-        Row.append(row)
-    return "\n".join(Row)
+        rows.append(row)
 
-def shiftCharacter(Character: str, Alphabets: str, Shift: int = 13) -> str:
-    char_number = Alphabets.index(Character)
-    new_char = Alphabets[(char_number + Shift) % len(Alphabets)]
-    return new_char
+    return '\n'.join(rows)
+
+
+def shiftCharacters(Character: str, Alphabet: str, shift: int) -> str:
+    if Character in Alphabet:
+        Index = Alphabet.index(Character)
+        shifted_index = (Index + shift) % len(Alphabet)
+        return Alphabet[shifted_index]
+    return Character
+
 
 def rot13(Content: str) -> str:
-    new_Row = ""
-    for char in Content:
-        if char in LOWER_ALPHABETS:
-            new_Row += shiftCharacter(char, LOWER_ALPHABETS)
-        elif char in UPPER_ALPHABETS:
-            new_Row += shiftCharacter(char, UPPER_ALPHABETS)
+    NewContent = ""
+    Shift = 13
+    for character in Content:
+        if character in LOWER_ALPHABETS:
+            NewContent += shiftCharacters(character, LOWER_ALPHABETS, Shift)
+        elif character in UPPER_ALPHABETS:
+            NewContent += shiftCharacters(character, UPPER_ALPHABETS, Shift)
         else:
-            new_Row += char
-    return new_Row
+            NewContent += character
+    return NewContent
+
+
+def WriteFile(Filename, Content) -> None:
+    with open(Filename, 'w', encoding='utf-8') as file:
+        file.write(Content)
+        file.close()
+
 
 def main() -> None:
-    print("Program starting.\n")
-    Row = askRows()
-    Cipher = rot13(Row)
-    print("\n#### Ciphered text ####")
-    print(Cipher)
-    print("\n#### Ciphered text ####")
-    Filename = input("Insert filename to save: ")
+    print("Program starting.")
+    print()
+    print("Collecting plain text rows for ciphering.")
+    Rows = askRows()
+    CipheredText = rot13(Rows)
+    print()
+    print("#### Ciphered text ####")
+    print()
+    print(CipheredText)
+    print()
+    print("#### Ciphered text ####")
+    Filename = input("Insert filename to save :")
     if Filename == "":
         print("File name not defined.")
         print("Aborting save operation.")
     else:
-        writeFile(Filename, Cipher)
+        WriteFile(Filename, CipheredText)
         print("Ciphered text saved!")
+
     print("Program ending.")
+
     return None
 
-if __name__ == "__main__":
-    main()
+
+main()

@@ -1,84 +1,32 @@
-def nameCount(filename):
-    count = 0
-    file = open(filename, "r", encoding="UTF-8")
-    while True:
-        line = file.readline()
-        if len(line) > 0:
-            name = line.strip()
-            if name != "":
-                count+=1
-        else:
-            break
-    file.close()
-    return count
+SEP = ";"
 
-def shortestName(filename):
-    shortest = None
-    file = open(filename, "r", encoding="UTF-8")
-    while True:
-        line = file.readline()
-        if len(line) > 0:
-            name = line.strip()
-            if name != "":
-                if shortest is None or len(name) < shortest:
-                    shortest = len(name)
-        else:
-            break
-    file.close()
-    return shortest
+def readNames(fn: str) -> str:
+    names = ""
+    with open(fn) as f:
+        for line in f:
+            line = line.strip()
+            if line:        # empty row skip
+                names += line + SEP
+    return names.rstrip(SEP)
 
-def longestName(filename):    
-    longest = None
-    file = open(filename, "r", encoding="UTF-8")
-    while True:
-        line = file.readline()
-        if len(line) > 0:
-            name = line.strip()
-            if name != "":
-                if longest is None or len(name) > longest:
-                    longest = len(name)
-        else:
-            break
-    file.close()
-    return longest
-
-def averageName(filename):     
-    totalChar = 0
-    count = 0
-    file = open(filename, "r", encoding="UTF-8")
-    while True:
-        line = file.readline()
-        if len(line) > 0:
-            name = line.strip()
-            if name != "":
-                totalChar += len(name)
-                count+=1
-        else:
-            break
-    file.close()
-    average = totalChar / count
-    return average
+def analyse(names: str) -> str:
+    lst = names.split(SEP)
+    lens = [len(n) for n in lst]
+    return "{};{};{};{:.2f}".format(len(lst), min(lens), max(lens), sum(lens)/len(lens))
 
 def main():
     print("Program starting.")
     print("This program analyses a list of names from a file.")
-    filename = input("Insert filename to read: ")
-    print(f'Reading names from "{filename}".')
+    fn = input("Insert filename to read: ")
+    print(f'Reading names from "{fn}".')
     print("Analysing names...")
+    c, s, l, a = analyse(readNames(fn)).split(SEP)
     print("Analysis complete!")
     print("#### REPORT BEGIN ####")
-
-    count = nameCount(filename)
-    print(f"Name count - {count}")
-
-    shortest = shortestName(filename)
-    print(f"Shortest name - {shortest} chars")
-
-    longest = longestName(filename)
-    print(f"Longest name - {longest} chars")
-
-    average = averageName(filename)
-    print("Average name - {:.2f} chars".format(average))
+    print(f"Name count - {c}")
+    print(f"Shortest name - {s} chars")
+    print(f"Longest name - {l} chars")
+    print(f"Average name - {a} chars")
     print("#### REPORT END ####")
     print("Program ending.")
 
